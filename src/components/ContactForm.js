@@ -1,14 +1,19 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import './ContactForm.css';
+
+// Submissions sent faster than this after the form appears are treated as bots.
+const MIN_FILL_TIME_MS = 3000;
 
 const ContactForm = () => {
   const [formData, setFormData] = useState({
     email: '',
     phone: '',
-    message: ''
+    message: '',
+    website: '' // honeypot: hidden from people, bots tend to fill it in
   });
   const [emailError, setEmailError] = useState('');
   const [phoneError, setPhoneError] = useState('');
+  const formShownAt = useRef(Date.now());
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -41,11 +46,17 @@ const ContactForm = () => {
     setFormData({
       email: '',
       phone: '',
-      message: ''
+      message: '',
+      website: ''
     });
     setEmailError('');
     setPhoneError('');
+    formShownAt.current = Date.now();
   };
+
+  const looksLikeBot = () =>
+    formData.website.trim() !== '' ||
+    Date.now() - formShownAt.current < MIN_FILL_TIME_MS;
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -54,6 +65,13 @@ const ContactForm = () => {
 
     if (!isEmailValid) {
       return; // Prevent form submission if email or phone is invalid
+    }
+
+    if (looksLikeBot()) {
+      // Drop it silently but respond as usual, so bots get no signal.
+      resetForm();
+      alert('We will soon get back to you!');
+      return;
     }
 
     const formUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSdxNSQnd8dOE1YJ3gOndRaBinKHlIA-AX2Ybut1WW5t3mi_Vw/formResponse';
@@ -108,6 +126,19 @@ const ContactForm = () => {
           rows="10"
           required
         ></textarea>
+      </div>
+      <div className="form-hp" aria-hidden="true">
+        <label>
+          Website:
+          <input
+            type="text"
+            name="website"
+            value={formData.website}
+            onChange={handleChange}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </label>
       </div>
       <button type="submit" className="submit-button">Submit</button>
     </form>
