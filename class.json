@@ -63,12 +63,12 @@
         "payment_link_id": "eVq4gy0XPdz1d2115X7IY0e"
     },
     {
-        "class_id": "20260411angamardana",
+        "class_id": "20270116angamardana",
         "yoga_id": "angamardana",
         "name": "Angamardana",
-        "start_date": "2026-04-11T08:00:00",
-        "end_date": "2026-04-12T11:30:00",
-        "sessions": "Sat, Apr 11th, 8:00 AM - 11:30 AM\nSat, Apr 11th, 4:30 PM - 8:00 PM\nSun, Apr 12th, 8:00 AM - 11:30 AM",
+        "start_date": "2027-01-16T08:00:00",
+        "end_date": "2027-01-17T11:30:00",
+        "sessions": "Sat, Jan 16th, 8:00 AM - 11:30 AM\nSat, Jan 16th, 4:30 PM - 8:00 PM\nSun, Jan 17th, 8:00 AM - 11:30 AM",
         "street_1": "49 Midway Dr",
         "street_2": null,
         "city": "Mc Kees Rocks",
@@ -126,12 +126,12 @@
         "payment_link_id": "5kQbJ08qh7aD5zzeWN7IY09"
     },
     {
-        "class_id": "20240915surya-kriya-review",
+        "class_id": "20270109surya-kriya-review",
         "yoga_id": "surya-kriya",
         "name": "Surya Kriya Review",
-        "start_date": "2024-09-15T09:00:00",
-        "end_date": "2024-09-15T11:30:00",
-        "sessions": "Sun, Sep 15th, 9:00 AM - 11:30 AM",
+        "start_date": "2027-01-09T16:00:00",
+        "end_date": "2027-01-09T18:30:00",
+        "sessions": "Sat, Jan 9th, 4:00 PM - 6:30 PM",
         "street_1": "49 Midway Dr",
         "street_2": null,
         "city": "Mc Kees Rocks",
